@@ -1,0 +1,5 @@
+const CACHE='zhujian-730149b41bd3';
+const ASSETS=["./","./app.mjs","./assets/favicon.svg","./assets/items-atlas.png","./assets/manor.png","./assets/portraits.png","./assets/workshop.png","./data.mjs","./engine.mjs","./index.html","./manifest.webmanifest","./storage.mjs","./style.css"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{for(const url of ASSETS){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw new Error('asset unavailable');await c.put(url,r);}}).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('zhujian-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type==='basic'){const snapshot=r.clone();caches.open(CACHE).then(c=>c.put(e.request,snapshot)).catch(()=>{});}return r;}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):Response.error()))));});

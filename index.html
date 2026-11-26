@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#416c5f">
+  <meta name="description" content="重燃一炉新火，经营一座山庄。原创古风合成经营游戏，拖动相同物品合成，完成委托，修缮云山间的铸剑山庄。">
+  <title>铸剑山庄 · 一炉新火，满院春生</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="app"><div class="loading"><span class="loading-mark">铸</span><h1>铸剑山庄</h1><p>炉火初燃，静候君归</p><span class="loader"></span></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="effects" aria-hidden="true"></div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input id="save-file" type="file" accept="application/json,.json" hidden>
+  <noscript><p>请启用 JavaScript 后进入山庄。本游戏不需要安装其他插件。</p></noscript>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
